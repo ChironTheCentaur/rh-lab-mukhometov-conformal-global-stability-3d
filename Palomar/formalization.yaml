@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Global Sup-Norm Stability of 3D Mukhometov Conformal Boundary Rigidity
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of global sup-norm stability for Mukhometov conformal boundary rigidity on the 3D cube Q_L = (-L/2, L/2)^3 with zero closeness assumption between the conformal metrics and zero derivatives of boundary distance data: for any two smooth non-trapping conformal metrics e^(2 mu_1) I, e^(2 mu_2) I with calibrated chords whose Riemannian boundary distances differ by at most eta >= 0 on dQ_L x dQ_L, proves integral_(Q_L) (e^(mu_1) + e^(mu_2))(e^(mu_1) - e^(mu_2))^2 <= (2 / sqrt 3) * eta * (santaloMass mu_1 L + santaloMass mu_2 L), together with the L^3 corollary integral_(Q_L) |e^(mu_1) - e^(mu_2)|^3 <= (2 / sqrt 3) * eta * (K_1 + K_2) and an unconditional curved flat-vs-bowl witness on the unit cube.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.DG
+  - math.AP
+  msc2020:
+  - 53C24
+  - 53C22
+  - 53C65
+sources:
+- title: Rigidity and the distance between boundary points
+  authors:
+  - Christopher B. Croke
+  type: paper
+  location: Journal of Differential Geometry 33 (1991), no. 2, 445-464; doi:10.4310/jdg/1214446326
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts Croke''s Santalo-formula proof of conformal boundary rigidity with a boundary-distance sup-norm slack term eta >= 0 on the 3D cube, yielding a global weighted L^2 and L^3 stability estimate without any closeness hypothesis or boundary derivatives of the distance data, accompanied by an unconditional curved flat-vs-bowl witness.
+completeness:
+  scope: complete
+  note: All 3 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized the Santalo inequality with boundary-distance slack, finiteness of the Santalo boundary mass santaloMass, the global weighted L^2 and L^3 stability theorems for simple conformal metrics on the 3D cube, and the unconditional flat-vs-bowl curved witness.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Formulated on the 3D cube Q_L using the energy band [3/4, 5/4] Santalo boundary mass santaloMass mu L (giving constant 2 / sqrt 3 * (K_1 + K_2) rather than the unit-sphere-bundle area constant eta/4 * (Area_1 + Area_2)), without derivatives of boundary distance data.'
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: MukhometovConformalGlobalStability3DChallenge
+  statements:
+  - source: Global sup-norm weighted L^2 stability of 3D Mukhometov conformal boundary rigidity
+    lean: MukhometovConformalGlobalStability3DChallenge.mukhometov_conformal_stability_3d_simple
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to ConformalMukhometovStability3D.mukhometov_conformal_stability_3D_simple.
+  - source: Global L^3 stability corollary for 3D Mukhometov conformal boundary rigidity
+    lean: MukhometovConformalGlobalStability3DChallenge.mukhometov_conformal_stability_3d_simple_l3
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to ConformalMukhometovStability3D.mukhometov_conformal_stability_3D_simple_L3.
+  - source: Unconditional flat-vs-bowl curved stability witness and finite data bound existence
+    lean: MukhometovConformalGlobalStability3DChallenge.mukhometov_conformal_stability_3d_flat_vs_bowl
+    module: Palomar.Solution
+    status: proved
+    note: Combines ConformalMukhometovStabilityWitness3D.exists_dist_bound and mukhometov_conformal_stability_3D_flat_vs_bowl.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []

@@ -1,0 +1,47 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "MukhometovConformalGlobalStability3DChallenge.mukhometov_conformal_stability_3d_simple",
+    "MukhometovConformalGlobalStability3DChallenge.mukhometov_conformal_stability_3d_simple_l3",
+    "MukhometovConformalGlobalStability3DChallenge.mukhometov_conformal_stability_3d_flat_vs_bowl"
+  ],
+  "definition_names": [
+    "MukhometovConformalGlobalStability3DChallenge.Ed",
+    "MukhometovConformalGlobalStability3DChallenge.Phase",
+    "MukhometovConformalGlobalStability3DChallenge.AnisoMatR",
+    "MukhometovConformalGlobalStability3DChallenge.openCube",
+    "MukhometovConformalGlobalStability3DChallenge.bowlFactor",
+    "MukhometovConformalGlobalStability3DChallenge.expConformalMetric",
+    "MukhometovConformalGlobalStability3DChallenge.riemSpeed",
+    "MukhometovConformalGlobalStability3DChallenge.riemCurveLen",
+    "MukhometovConformalGlobalStability3DChallenge.AdmissibleCurve",
+    "MukhometovConformalGlobalStability3DChallenge.riemDist",
+    "MukhometovConformalGlobalStability3DChallenge.conformalSpray",
+    "MukhometovConformalGlobalStability3DChallenge.conformalEnergy",
+    "MukhometovConformalGlobalStability3DChallenge.spaceBump",
+    "MukhometovConformalGlobalStability3DChallenge.energyBump",
+    "MukhometovConformalGlobalStability3DChallenge.cutoffField",
+    "MukhometovConformalGlobalStability3DChallenge.conformalFlow",
+    "MukhometovConformalGlobalStability3DChallenge.faceSign",
+    "MukhometovConformalGlobalStability3DChallenge.openFace",
+    "MukhometovConformalGlobalStability3DChallenge.facePoint",
+    "MukhometovConformalGlobalStability3DChallenge.faceTime",
+    "MukhometovConformalGlobalStability3DChallenge.liouvilleWeight",
+    "MukhometovConformalGlobalStability3DChallenge.faceSlab",
+    "MukhometovConformalGlobalStability3DChallenge.santaloMeasure",
+    "MukhometovConformalGlobalStability3DChallenge.bandConst",
+    "MukhometovConformalGlobalStability3DChallenge.santaloMass",
+    "MukhometovConformalGlobalStability3DChallenge.IsNonTrapping",
+    "MukhometovConformalGlobalStability3DChallenge.IsInflowChord",
+    "MukhometovConformalGlobalStability3DChallenge.geodesicChord",
+    "MukhometovConformalGlobalStability3DChallenge.IsCalibration",
+    "MukhometovConformalGlobalStability3DChallenge.ChordsCalibrated"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Global Sup-Norm Stability of 3D Mukhometov Conformal Boundary Rigidity in Lean 4",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "upload_type": "software",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "boundary rigidity",
+    "Mukhometov rigidity",
+    "Santalo formula",
+    "inverse problems"
+  ]
+}
