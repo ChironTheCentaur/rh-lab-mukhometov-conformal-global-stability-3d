@@ -102,7 +102,7 @@ private lemma conformalFlow_eq {d : ℕ} {μ : Ed d → ℝ}
 private lemma toExtNonTrapping {d : ℕ} {μ : Ed d → ℝ}
     (hμ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) μ) {R L T : ℝ} (hR : 0 < R)
     (hNT : IsNonTrapping μ hR L T) :
-    MathlibExt.Analysis.Scattering.ConformalExitTime3D.IsNonTrapping hμ hR L T := by
+    MathlibExt.Analysis.Scattering.ConformalGeodesicFlow3D.IsNonTrapping hμ hR L T := by
   intro q hq hE
   obtain ⟨t, ht, hout⟩ := hNT q hq hE
   exact ⟨t, ht, by rwa [← conformalFlow_eq hμ hR t q]⟩
@@ -110,7 +110,7 @@ private lemma toExtNonTrapping {d : ℕ} {μ : Ed d → ℝ}
 private lemma toExtChordsCalibrated {d : ℕ} {μ : Ed d → ℝ}
     (hμ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) μ) {R L : ℝ} (hR : 0 < R)
     (hcal : ChordsCalibrated μ hR L) :
-    MathlibExt.Analysis.Scattering.ConformalChordCalibration3D.ChordsCalibrated hμ hR L := by
+    MathlibExt.Analysis.Scattering.ConformalMukhometov3D.ChordsCalibrated hμ hR L := by
   intro τ q hq
   have hq' : IsInflowChord μ hR L τ q :=
     ⟨hq.start, hq.energy, hq.nonneg,
@@ -168,12 +168,12 @@ theorem mukhometov_conformal_stability_3d_flat_vs_bowl :
           (Real.exp (bowlFactor 0 x) - Real.exp (bowlFactor (1 / 200000) x)) ^ 2 ≤
         2 / Real.sqrt 3 * η *
           (santaloMass (bowlFactor 0) 1 + santaloMass (bowlFactor (1 / 200000)) 1)) :=
-  ⟨MathlibExt.Analysis.Scattering.ConformalMukhometovStabilityWitness3D.exists_dist_bound
+  ⟨MathlibExt.Analysis.Scattering.ConformalMukhometovStability3D.exists_dist_bound
       (MathlibExt.Analysis.Scattering.ConformalMukhometov3D.contDiff_bowlFactor 0).continuous
       (MathlibExt.Analysis.Scattering.ConformalMukhometov3D.contDiff_bowlFactor (1 / 200000)).continuous
       one_pos,
    fun hη hdist =>
-     MathlibExt.Analysis.Scattering.ConformalMukhometovStabilityWitness3D.mukhometov_conformal_stability_3D_flat_vs_bowl
+     MathlibExt.Analysis.Scattering.ConformalMukhometovStability3D.mukhometov_conformal_stability_3D_flat_vs_bowl
        hη hdist⟩
 
 end MukhometovConformalGlobalStability3DChallenge
